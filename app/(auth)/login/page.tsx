@@ -25,15 +25,42 @@ export default function LoginPage() {
       });
 
       if (error) {
+        console.error('Login error:', error);
         setError(error.message);
         return;
       }
 
       if (data.user) {
+        console.log('Login successful, user:', data.user.id);
+        
+        // Wait a moment for the session to be fully established
+        await new Promise(resolve => setTimeout(resolve, 100));
+        
+        // Test if we can access the user profile
+        const { data: profile, error: profileError } = await supabase
+          .from('user_profiles')
+          .select('*')
+          .eq('id', data.user.id)
+          .single();
+        
+        if (profileError) {
+          console.error('Profile access error:', profileError);
+          setError(`Database error: ${profileError.message}`);
+          return;
+        }
+        
+        if (!profile) {
+          console.error('No profile found for user');
+          setError('User profile not found. Please contact administrator.');
+          return;
+        }
+        
+        console.log('Profile access successful:', profile);
         router.push('/dashboard');
         router.refresh();
       }
     } catch (err) {
+      console.error('Unexpected error:', err);
       setError('An unexpected error occurred');
     } finally {
       setLoading(false);

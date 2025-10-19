@@ -6,6 +6,8 @@ import { formatDate, formatTemperature } from '@/lib/utils/format';
 import { FileText, Download, Calendar, CheckCircle, AlertCircle } from 'lucide-react';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import DatePicker from '@/components/ui/DatePicker';
+import CustomSelect from '@/components/ui/CustomSelect';
 
 export default function ReportsPage() {
   const [reportType, setReportType] = useState('Daily Report');
@@ -175,84 +177,80 @@ export default function ReportsPage() {
   };
 
   return (
-    <div className="space-y-4 md:space-y-6">
+    <div className="space-y-3 md:space-y-4">
       <div>
-        <h1 className="text-xl md:text-2xl font-bold text-foreground mb-1">Reports & Analytics</h1>
-        <p className="text-sm md:text-base text-muted-foreground">
+        <h1 className="text-lg md:text-xl font-bold text-foreground mb-1">Reports & Analytics</h1>
+        <p className="text-sm text-muted-foreground">
           Generate and export temperature monitoring reports (up to 5 years of data)
         </p>
       </div>
 
       {/* Report Generation Form */}
-      <div className="bg-card rounded-lg shadow-sm border border-border p-4 md:p-6">
-        <div className="mb-4 md:mb-6">
-          <h2 className="text-base md:text-lg font-semibold text-foreground mb-1">Generate Report</h2>
-          <p className="text-xs md:text-sm text-muted-foreground">
+      <div className="bg-card rounded-lg shadow-sm border border-border p-4">
+        <div className="mb-4">
+          <h2 className="text-base font-semibold text-foreground mb-1">Generate Report</h2>
+          <p className="text-sm text-muted-foreground">
             Configure and generate custom temperature reports for auditing purposes
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 mb-4 md:mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mb-4 form-container">
           <div>
             <label className="block text-sm font-medium text-foreground mb-2">Report Type</label>
-            <select
+            <CustomSelect
               value={reportType}
-              onChange={(e) => setReportType(e.target.value)}
-              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            >
-              <option>Daily Report</option>
-              <option>Weekly Report</option>
-              <option>Monthly Report</option>
-            </select>
+              onChange={setReportType}
+              options={[
+                { value: 'Daily Report', label: 'Daily Report' },
+                { value: 'Weekly Report', label: 'Weekly Report' },
+                { value: 'Monthly Report', label: 'Monthly Report' }
+              ]}
+            />
             <p className="text-xs text-muted-foreground mt-1">Up to 5 years ago</p>
           </div>
 
           <div>
             <label className="block text-sm font-medium text-foreground mb-2">From Date</label>
-            <input
-              type="date"
+            <DatePicker
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
               max={new Date().toISOString().split('T')[0]}
-              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             />
           </div>
 
           <div>
             <label className="block text-sm font-medium text-foreground mb-2">To Date</label>
-            <input
-              type="date"
+            <DatePicker
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
               max={new Date().toISOString().split('T')[0]}
-              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             />
             <p className="text-xs text-muted-foreground mt-1">Maximum range: 5 years</p>
           </div>
 
           <div>
             <label className="block text-sm font-medium text-foreground mb-2">Location</label>
-            <select
+            <CustomSelect
               value={location}
-              onChange={(e) => setLocation(e.target.value)}
-              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            >
-              <option>All Locations</option>
-            </select>
+              onChange={setLocation}
+              options={[
+                { value: 'All Locations', label: 'All Locations' }
+              ]}
+            />
           </div>
 
           <div>
             <label className="block text-sm font-medium text-foreground mb-2">Fridge Type</label>
-            <select
+            <CustomSelect
               value={fridgeType}
-              onChange={(e) => setFridgeType(e.target.value)}
-              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            >
-              <option>All Types</option>
-              <option>Display</option>
-              <option>Freezer</option>
-              <option>Cold Room</option>
-            </select>
+              onChange={setFridgeType}
+              options={[
+                { value: 'All Types', label: 'All Types' },
+                { value: 'Display', label: 'Display' },
+                { value: 'Freezer', label: 'Freezer' },
+                { value: 'Cold Room', label: 'Cold Room' }
+              ]}
+            />
           </div>
 
           <div className="flex items-end">

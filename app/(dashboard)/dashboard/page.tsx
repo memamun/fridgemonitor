@@ -44,14 +44,14 @@ export default async function DashboardPage() {
     .limit(5);
 
   return (
-    <div className="space-y-4 md:space-y-6">
+    <div className="space-y-3 md:space-y-4">
       <div>
-        <h1 className="text-xl md:text-2xl font-bold text-foreground mb-1">Dashboard</h1>
-        <p className="text-sm md:text-base text-muted-foreground">Overview of your fridge monitoring system</p>
+        <h1 className="text-lg md:text-xl font-bold text-foreground mb-1">Dashboard</h1>
+        <p className="text-sm text-muted-foreground">Overview of your fridge monitoring system</p>
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
         <StatCard
           title="Total Fridges"
           value={dashboardStats.total_fridges}
@@ -86,12 +86,12 @@ export default async function DashboardPage() {
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 md:gap-4">
         {/* Recent Temperature Readings */}
         <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
-          <div className="p-4 md:p-6 border-b border-border">
-            <h2 className="text-base md:text-lg font-semibold text-foreground">Recent Temperature Readings</h2>
-            <p className="text-xs md:text-sm text-muted-foreground">Latest temperature recordings from your fridges</p>
+          <div className="p-4 border-b border-border">
+            <h2 className="text-base font-semibold text-foreground">Recent Temperature Readings</h2>
+            <p className="text-sm text-muted-foreground">Latest temperature recordings from your fridges</p>
           </div>
           <div className="divide-y divide-border">
             {recentReadings && recentReadings.length > 0 ? (
@@ -103,14 +103,14 @@ export default async function DashboardPage() {
                 );
                 
                 return (
-                  <div key={reading.id} className="p-3 md:p-4 hover:bg-accent/50 transition-colors">
-                    <div className="flex items-center justify-between gap-4">
+                  <div key={reading.id} className="p-3 hover:bg-accent/50 transition-colors">
+                    <div className="flex items-center justify-between gap-3">
                       <div className="flex-1 min-w-0">
-                        <h3 className="font-medium text-foreground truncate">{reading.fridge?.name}</h3>
-                        <p className="text-xs md:text-sm text-muted-foreground truncate">{reading.fridge?.location}</p>
+                        <h3 className="text-sm font-medium text-foreground truncate">{reading.fridge?.name}</h3>
+                        <p className="text-xs text-muted-foreground truncate">{reading.fridge?.location}</p>
                       </div>
                       <div className="text-right flex-shrink-0">
-                        <p className={`text-base md:text-lg font-semibold ${
+                        <p className={`text-sm font-semibold ${
                           isOutOfRange 
                             ? 'text-red-600 dark:text-red-400' 
                             : 'text-green-600 dark:text-green-400'
@@ -133,19 +133,19 @@ export default async function DashboardPage() {
 
         {/* Active Alerts */}
         <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
-          <div className="p-4 md:p-6 border-b border-border">
-            <h2 className="text-base md:text-lg font-semibold text-foreground">Active Alerts</h2>
-            <p className="text-xs md:text-sm text-muted-foreground">Issues requiring immediate attention</p>
+          <div className="p-4 border-b border-border">
+            <h2 className="text-base font-semibold text-foreground">Active Alerts</h2>
+            <p className="text-sm text-muted-foreground">Issues requiring immediate attention</p>
           </div>
           <div className="divide-y divide-border">
             {activeAlerts && activeAlerts.length > 0 ? (
               activeAlerts.map((alert: any) => (
-                <div key={alert.id} className="p-3 md:p-4 hover:bg-accent/50 transition-colors">
-                  <div className="flex items-start justify-between gap-3 mb-2">
-                    <h3 className="font-medium text-foreground flex-1 min-w-0 truncate">{alert.fridge?.name}</h3>
+                <div key={alert.id} className="p-3 hover:bg-accent/50 transition-colors">
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <h3 className="text-sm font-medium text-foreground flex-1 min-w-0 truncate">{alert.fridge?.name}</h3>
                     <AlertBadge severity={alert.severity} />
                   </div>
-                  <p className="text-xs md:text-sm text-foreground mb-2 line-clamp-2">{alert.message}</p>
+                  <p className="text-xs text-foreground mb-2 line-clamp-2">{alert.message}</p>
                   <p className="text-xs text-muted-foreground">{formatDateTime(alert.created_at)}</p>
                 </div>
               ))

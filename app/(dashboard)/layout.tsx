@@ -20,11 +20,17 @@ export default async function DashboardLayout({
   }
 
   // Fetch user profile
-  const { data: profile } = await supabase
+  const { data: profile, error: profileError } = await supabase
     .from('user_profiles')
     .select('*, branch:branches(*), organization:organizations(*)')
     .eq('id', session.user.id)
     .single();
+
+  if (profileError) {
+    console.error('Error fetching user profile:', profileError);
+    // Redirect to login if profile not found
+    redirect('/login');
+  }
 
   return (
     <div className="flex min-h-screen bg-background">

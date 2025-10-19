@@ -18,15 +18,15 @@ export default function StatCard({
   iconBg = 'bg-blue-50'
 }: StatCardProps) {
   return (
-    <div className="bg-card rounded-lg p-6 shadow-sm border border-border">
+    <div className="bg-card rounded-lg p-4 shadow-sm border border-border">
       <div className="flex items-start justify-between">
         <div className="flex-1">
           <p className="text-sm text-muted-foreground mb-1">{title}</p>
-          <p className="text-3xl font-bold text-foreground mb-1">{value}</p>
+          <p className="text-2xl font-bold text-foreground mb-1">{value}</p>
           <p className="text-xs text-muted-foreground">{subtitle}</p>
         </div>
-        <div className={`${iconBg} rounded-lg p-3`}>
-          <Icon className={`w-6 h-6 ${iconColor}`} />
+        <div className={`${iconBg} rounded-lg p-2.5`}>
+          <Icon className={`w-5 h-5 ${iconColor}`} />
         </div>
       </div>
     </div>

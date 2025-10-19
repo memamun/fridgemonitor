@@ -5,7 +5,8 @@ import { getSupabaseClient } from '@/lib/supabase/client';
 import { Fridge, FridgeType, FridgeStatus } from '@/lib/types/database';
 import { Plus } from 'lucide-react';
 import Input from '@/components/ui/Input';
-import Select from '@/components/ui/Select';
+import CustomSelect from '@/components/ui/CustomSelect';
+import Portal from '@/components/ui/Portal';
 
 export default function FridgeManagementPage() {
   const [fridges, setFridges] = useState<Fridge[]>([]);
@@ -120,11 +121,11 @@ export default function FridgeManagementPage() {
   };
 
   return (
-    <div className="space-y-4 md:space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div className="space-y-3 md:space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-xl md:text-2xl font-bold text-foreground mb-1">Fridge Management</h1>
-          <p className="text-sm md:text-base text-muted-foreground">Manage your temperature monitoring equipment</p>
+          <h1 className="text-lg md:text-xl font-bold text-foreground mb-1">Fridge Management</h1>
+          <p className="text-sm text-muted-foreground">Manage your temperature monitoring equipment</p>
         </div>
         <button
           onClick={() => setShowModal(true)}
@@ -136,9 +137,9 @@ export default function FridgeManagementPage() {
       </div>
 
       <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
-        <div className="p-4 md:p-6 border-b border-border">
-          <h2 className="text-base md:text-lg font-semibold text-foreground mb-1">Registered Fridges</h2>
-          <p className="text-xs md:text-sm text-muted-foreground">All fridges in your branch</p>
+        <div className="p-4 border-b border-border">
+          <h2 className="text-base font-semibold text-foreground mb-1">Registered Fridges</h2>
+          <p className="text-sm text-muted-foreground">All fridges in your branch</p>
         </div>
 
         <div className="overflow-x-auto">
@@ -171,43 +172,47 @@ export default function FridgeManagementPage() {
             <tbody className="bg-card divide-y divide-border">
               {fridges.map((fridge) => (
                 <tr key={fridge.id} className="hover:bg-accent/30 transition-colors">
-                  <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
+                  <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap align-middle">
                     <div className="text-xs md:text-sm font-medium text-foreground">{fridge.name}</div>
                   </td>
-                  <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
+                  <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap align-middle">
                     <div className="text-xs md:text-sm text-foreground">{fridge.fridge_id}</div>
                   </td>
-                  <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
+                  <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap align-middle">
                     <div className="text-xs md:text-sm text-foreground">{fridge.type}</div>
                   </td>
-                  <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
+                  <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap align-middle">
                     <div className="text-xs md:text-sm text-foreground">{fridge.location}</div>
                   </td>
-                  <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
+                  <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap align-middle">
                     <div className="text-xs md:text-sm text-muted-foreground">
                       {fridge.min_temp}°C to {fridge.max_temp}°C
                     </div>
                   </td>
-                  <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
-                    <span
-                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                        fridge.status === 'Active'
-                          ? 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400'
-                          : 'bg-gray-100 text-gray-800 dark:bg-gray-800/50 dark:text-gray-400'
-                      }`}
-                    >
-                      {fridge.status}
-                    </span>
-                  </td>
-                  <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap text-xs md:text-sm">
-                    {fridge.status === 'Active' && (
-                      <button
-                        onClick={() => handleDeactivate(fridge.id)}
-                        className="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-medium"
+                  <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap align-middle">
+                    <div className="flex items-center">
+                      <span
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                          fridge.status === 'Active'
+                            ? 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400'
+                            : 'bg-gray-100 text-gray-800 dark:bg-gray-800/50 dark:text-gray-400'
+                        }`}
                       >
-                        Deactivate
-                      </button>
-                    )}
+                        {fridge.status}
+                      </span>
+                    </div>
+                  </td>
+                  <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap text-xs md:text-sm align-middle">
+                    <div className="flex items-center">
+                      {fridge.status === 'Active' && (
+                        <button
+                          onClick={() => handleDeactivate(fridge.id)}
+                          className="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-medium"
+                        >
+                          Deactivate
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -221,21 +226,22 @@ export default function FridgeManagementPage() {
 
       {/* Add/Edit Modal */}
       {showModal && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
-          onClick={(e) => e.target === e.currentTarget && setShowModal(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-title"
-        >
-          <div className="bg-card rounded-lg shadow-xl w-full max-w-lg border border-border">
-            <form onSubmit={handleSubmit}>
+        <Portal>
+          <div 
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+            onClick={(e) => e.target === e.currentTarget && setShowModal(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
+          >
+            <div className="bg-card rounded-lg shadow-xl w-full max-w-lg border border-border max-h-[90vh] overflow-y-auto">
+              <form onSubmit={handleSubmit}>
               <div className="p-4 md:p-6 border-b border-border">
                 <h2 id="modal-title" className="text-base md:text-lg font-semibold text-foreground">Add New Fridge</h2>
                 <p className="text-xs md:text-sm text-muted-foreground">Enter the details for the new equipment</p>
               </div>
 
-              <div className="p-4 md:p-6 space-y-4">
+              <div className="p-4 md:p-6 space-y-4 form-container">
                 {error && (
                   <div className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 p-3 rounded-md">
                     {error}
@@ -273,15 +279,15 @@ export default function FridgeManagementPage() {
                   <label htmlFor="type" className="block text-sm font-medium text-foreground mb-2">
                     Type
                   </label>
-                  <Select
-                    id="type"
+                  <CustomSelect
                     value={formData.type}
-                    onChange={(e) => setFormData({ ...formData, type: e.target.value as FridgeType })}
-                  >
-                    <option value="Display">Display</option>
-                    <option value="Storage">Storage</option>
-                    <option value="Freezer">Freezer</option>
-                  </Select>
+                    onChange={(value) => setFormData({ ...formData, type: value as FridgeType })}
+                    options={[
+                      { value: 'Display', label: 'Display' },
+                      { value: 'Storage', label: 'Storage' },
+                      { value: 'Freezer', label: 'Freezer' }
+                    ]}
+                  />
                 </div>
 
                 <div>
@@ -345,8 +351,9 @@ export default function FridgeManagementPage() {
                 </button>
               </div>
             </form>
+            </div>
           </div>
-        </div>
+        </Portal>
       )}
     </div>
   );

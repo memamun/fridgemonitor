@@ -1,0 +1,14 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/check-missed-readings",
+      "schedule": "0 */2 * * *"
+    },
+    {
+      "path": "/api/notifications/process-queue",
+      "schedule": "*/5 * * * *"
+    }
+  ]
+}
+
+
